@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Penjualan Pakaian</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Dashboard Penjualan Pakaian</h1>
+        <p>Analisis data penjualan bulanan dan kategori produk</p>
+    </header>
+
+    <main>
+        <!-- Ringkasan Penjualan -->
+        <section class="summary-cards">
+            <div class="card">
+                <h2>Total Penjualan</h2>
+                <p class="stat-number">1,520</p>
+                <p>Unit terjual bulan ini</p>
+            </div>
+            <div class="card">
+                <h2>Produk Terlaris</h2>
+                <p class="stat-number">T-Shirt</p>
+                <p>Banyak dicari pelanggan</p>
+            </div>
+            <div class="card">
+                <h2>Pendapatan</h2>
+                <p class="stat-number">Rp 75,000,000</p>
+                <p>Pendapatan bulan ini</p>
+            </div>
+            <div class="card">
+                <h2>Kategori Populer</h2>
+                <p class="stat-number">Casual</p>
+                <p>Jenis pakaian paling diminati</p>
+            </div>
+        </section>
+
+        <!-- Grafik Penjualan -->
+        <section class="charts">
+            <div class="card">
+                <h2>Penjualan Bulanan</h2>
+                <canvas id="monthlySalesChart"></canvas>
+            </div>
+            <div class="card">
+                <h2>Penjualan per Kategori</h2>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Dashboard Penjualan Pakaian</p>
+    </footer>
+
+    <script>
+        // Chart Penjualan Bulanan
+        const monthlyCtx = document.getElementById('monthlySalesChart').getContext('2d');
+        new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+                datasets: [{
+                    label: 'Unit Terjual',
+                    data: [200, 250, 180, 300, 280, 300],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { title: { display: true, text: 'Penjualan Bulanan' } }
+            }
+        });
+
+        // Chart Penjualan per Kategori
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        new Chart(categoryCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['T-Shirt', 'Jeans', 'Jaket', 'Kemeja', 'Dress'],
+                datasets: [{
+                    data: [400, 300, 200, 350, 270],
+                    backgroundColor: ['#1abc9c','#3498db','#9b59b6','#e74c3c','#f1c40f']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { title: { display: true, text: 'Penjualan per Kategori' } }
+            }
+        });
+    </script>
+</body>
+</html>
